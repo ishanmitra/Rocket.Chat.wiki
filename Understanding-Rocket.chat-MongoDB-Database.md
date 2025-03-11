@@ -702,3 +702,37 @@ meteor [direct: primary] meteor> db.rocketchat_message.find().limit(5).pretty()
 ]
 ```
 The JSON query is quite large and complex, but it provides valuable insights into how markdown is processed from the original message into a JSON structure. This understanding will assist in decoding the code that converts markdown language into HTML and vice versa.
+
+# HTML rendering of the last Markdown message
+
+While the JSON query for the large message is quite broad, the skeletal structure helps to generate the corresponding HTML structure as follows:
+```
+<h3>Introduction </h3>
+<br>
+<div>This is a test document to demonstrate markdown formatting. Markdown is a lightweight markup language used for creating formatted text using a plain-text editor. </div>
+<br>
+<div>| Emoji | Meaning | </div>
+<div>|-------|-------------| </div>
+<div>| <span title=":smiley:"><span class="rcx-message__emoji emojione emojione-people _1f603 :smiley:">😃</span></span>| Happy | </div>
+<div>| <span title=":tada:"><span class="rcx-message__emoji emojione emojione-objects _1f389 :tada:">🎉</span></span> |Celebration | </div>
+<div>| <span title=":rocket:"><span class="rcx-message__emoji emojione emojione-travel _1f680 :rocket:">🚀</span></span>| Rocket | </div>
+<br>
+<h3>Features of Markdown </h3>
+<br>
+<div>Markdown allows you to: </div>
+<ul>
+	<li>Write formatted text easily </li>
+	<li>Use <strong>bold</strong> and <strong>italic</strong> styling </li>
+	<li>Create tables, lists, and headings </li>
+</ul>
+<br>
+<div>| Icon | Description | </div>
+<div>|------|--------------| </div>
+<div>| <span title=":wink:"><span class="rcx-message__emoji emojione emojione-people _1f609 :wink:">😉</span></span> | A playful wink | </div>
+<div>| <span title=":pencil:"><span class="rcx-message__emoji emojione emojione-objects _1f4dd :pencil:">📝</span></span> | Editing or writing |</div>
+<div>| <span title=":bulb:"><span class="rcx-message__emoji emojione emojione-objects _1f4a1 :bulb:">💡</span></span> | A bright idea | </div>
+<br>
+<h3>Conclusion </h3>
+<br>
+<div>Markdown is simple, versatile, and widely used in documentation, README files, and even online forums. <span title=":rocket:"><span class="rcx-message__emoji emojione emojione-travel _1f680 :rocket:">🚀</span></span></div>
+```
