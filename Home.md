@@ -1,6 +1,8 @@
 Welcome to the Rocket.Chat wiki!
 
-This is a personal documentation of my findings while exploring the Rocket.chat core monorepo. Some of them will be from the official documentation. Others will be through my digging and understanding how everything comes together.
+This is a personal documentation of my findings while exploring the Rocket.chat core monorepo. Most of it is through my digging and understanding of how everything comes together.
+
+**Important:** Don't bother looking up the official documentation. Those are for developers looking to create third party apps on top of the Rocket.chat interface or framework. The project I am looking to contribute to currently requires peeking at the Rocket.chat core codebase, especially the Composer component. I am entirely on my own at the moment.
 
 # Initial list of findings:
 
