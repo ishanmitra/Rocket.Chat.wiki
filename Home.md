@@ -10,3 +10,7 @@ This is a personal documentation of my findings while exploring the Rocket.chat 
 4. The `react-18next` library has been explained visually [here](https://www.youtube.com/watch?v=SA_9i4TtxLQ).
 5. `apps/meteor/client/views/room/composer` is the root folder probably containing all the files related to the Message Composer.
 6. `apps/meteor/client/views/room/composer/RoomComposer/RoomComposer.tsx` is the root component of the Composer. It loads all the `{children}` components within this component.
+
+# How to add hover over tags:
+
+Just wrap `<span title="example"></span>` around a particular DOM/TSX element and run the `yarn dsv` command, and on mouse hovering that element, a floating bubble will show "example" on that element. It has been helping me to quickly explore the codebase by "bookmarking" elements.
