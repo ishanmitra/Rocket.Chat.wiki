@@ -10,6 +10,30 @@ This is a personal documentation of my findings while exploring the Rocket.chat 
 4. The `react-18next` library has been explained visually [here](https://www.youtube.com/watch?v=SA_9i4TtxLQ).
 5. `apps/meteor/client/views/room/composer` is the root folder probably containing all the files related to the Message Composer.
 6. `apps/meteor/client/views/room/composer/RoomComposer/RoomComposer.tsx` is the root component of the Composer. It loads all the `{children}` components within this component.
+7. `apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx`:
+- In L403: This code is responsible for the emoji picker
+```
+<MessageComposerAction
+	icon='emoji'
+	disabled={!useEmojis || isRecording || !canSend}
+	onClick={handleOpenEmojiPicker}
+	title={t('Emoji')}
+/>
+```
+- In L409: This code renders the divider between the Emoji picker button and the Bold formatter button
+```
+<MessageComposerActionsDivider />
+```
+- In L410: This code renders the formatter buttons Bold, Italics, Strikethrough, Inline code, Multi-Line code and Link
+```
+{chat.composer && formatters.length > 0 && (
+	MessageBoxFormattingToolbar
+		composer={chat.composer}
+		variant={sizes.inlineSize < 480 ? 'small' : 'large'}
+		items={formatters}
+		disabled={isRecording || !canSend}
+	/>
+)}
 
 # How to add hover over tags:
 
