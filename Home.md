@@ -24,7 +24,7 @@ This is a personal documentation of my findings while exploring the Rocket.chat 
 ```
 <MessageComposerActionsDivider />
 ```
-- In [L410](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L410): This code renders the formatter buttons Bold, Italics, Strikethrough, Inline code, Multi-Line code and Link
+- In [L410](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L410): This code renders the formatter buttons Bold, Italics, Strikethrough, Inline code, Multi-Line code, Link and KaTeX
 ```
 {chat.composer && formatters.length > 0 && (
 	MessageBoxFormattingToolbar
