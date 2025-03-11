@@ -170,3 +170,591 @@ rocketchat_room
 .
 ```
 It will list a bunch of collections which I have omitted, as we would like to focus on `rocketchat_message` and `rocketchat_room`.
+5. List all the rooms. Note that since the last message of the `#testroom` has a large message, the JSON output is large, so it will be truncated. We can observe the full message when listing the messages.
+```
+meteor [direct: primary] meteor> db.rocketchat_room.find().limit(5).pretty()
+[
+  {
+    _id: 'GENERAL',
+    ts: ISODate('2025-03-10T01:18:47.227Z'),
+    t: 'c',
+    name: 'general',
+    usernames: [],
+    msgs: 3,
+    usersCount: 1,
+    _updatedAt: ISODate('2025-03-11T17:20:04.414Z'),
+    u: { _id: 'rocket.cat', username: 'rocket.cat', name: 'Rocket.Cat' },
+    default: true,
+    lastMessage: {
+      _id: 'yitNosAKEtz2WjsLa',
+      rid: 'GENERAL',
+      msg: '## Here is another markdown message',
+      ts: ISODate('2025-03-11T17:20:02.952Z'),
+      u: {
+        _id: '2mvmcvapWmG7oWhZc',
+        username: 'ishan.mitra',
+        name: 'Ishan Mitra'
+      },
+      _updatedAt: ISODate('2025-03-11T17:20:03.776Z'),
+      urls: [],
+      mentions: [],
+      channels: [],
+      md: [
+        {
+          type: 'HEADING',
+          level: 2,
+          value: [
+            {
+              type: 'PLAIN_TEXT',
+              value: 'Here is another markdown message'
+            }
+          ]
+        }
+      ]
+    },
+    lm: ISODate('2025-03-11T17:20:02.952Z')
+  },
+  {
+    _id: '67d09c4469865d4f6ff04926',
+    fname: 'testroom',
+    _updatedAt: ISODate('2025-03-11T20:38:12.993Z'),
+    topic: 'This is a test room topic',
+    broadcast: false,
+    encrypted: false,
+    name: 'testroom',
+    t: 'p',
+    msgs: 2,
+    usersCount: 1,
+    u: {
+      _id: '2mvmcvapWmG7oWhZc',
+      username: 'ishan.mitra',
+      name: 'Ishan Mitra'
+    },
+    ts: ISODate('2025-03-11T20:25:40.588Z'),
+    ro: false,
+    sysMes: true,
+    default: false,
+    lastMessage: {
+      _id: 'HZpWmm6AYhn6FawF8',
+      rid: '67d09c4469865d4f6ff04926',
+      msg: '### Introduction  \n' +
+        'This is a test document to demonstrate markdown formatting. Markdown is a lightweight markup language used for creating formatted text using a plain-text editor.  \n' +
+        '\n' +
+        '| Emoji |     Meaning  |  \n' +
+        '|-------|-------------|  \n' +
+        '|   😃   | Happy          |  \n' +
+        '|   🎉   | Celebration |  \n' +
+        '|   🚀   | Rocket         |  \n' +
+        '\n' +
+        '### Features of Markdown  \n' +
+        'Markdown allows you to:  \n' +
+        '- Write formatted text easily  \n' +
+        '- Use **bold** and *italic* styling  \n' +
+        '- Create tables, lists, and headings  \n' +
+        '\n' +
+        '| Icon |   Description   |  \n' +
+        '|------|--------------|  \n' +
+        '| :wink: | A playful wink |  \n' +
+        '| :pencil: | Editing or writing |  \n' +
+        '| :bulb: | A bright idea        |  \n' +
+        '\n' +
+        '### Conclusion  \n' +
+        'Markdown is simple, versatile, and widely used in documentation, README files, and even online forums. 🚀',
+      ts: ISODate('2025-03-11T20:35:30.635Z'),
+      u: {
+        _id: '2mvmcvapWmG7oWhZc',
+        username: 'ishan.mitra',
+        name: 'Ishan Mitra'
+      },
+      _updatedAt: ISODate('2025-03-11T20:37:48.837Z'),
+      urls: [],
+      mentions: [],
+      channels: [],
+      md: [
+        {
+          type: 'HEADING',
+          level: 3,
+          value: [ { type: 'PLAIN_TEXT', value: 'Introduction  ' } ]
+        },
+        { type: 'LINE_BREAK' },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            {
+              type: 'PLAIN_TEXT',
+              value: 'This is a test document to demonstrate markdown formatting. Markdown is a lightweight markup language used for creating formatted text using a plain-text editor.  '
+            }
+          ]
+        },
+        { type: 'LINE_BREAK' },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '| Emoji |     Meaning  |  ' }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '|-------|-------------|  ' }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '|   ' },
+            { type: 'EMOJI', unicode: '😃' },
+            { type: 'PLAIN_TEXT', value: '   | Happy          |  ' }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '|   ' },
+            { type: 'EMOJI', unicode: '🎉' },
+            { type: 'PLAIN_TEXT', value: '   | Celebration |  ' }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '|   ' },
+            { type: 'EMOJI', unicode: '🚀' },
+            { type: 'PLAIN_TEXT', value: '   | Rocket         |  ' }
+          ]
+        },
+        { type: 'LINE_BREAK' },
+        {
+          type: 'HEADING',
+          level: 3,
+          value: [ { type: 'PLAIN_TEXT', value: 'Features of Markdown  ' } ]
+        },
+        { type: 'LINE_BREAK' },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: 'Markdown allows you to:  ' }
+          ]
+        },
+        {
+          type: 'UNORDERED_LIST',
+          value: [
+            {
+              type: 'LIST_ITEM',
+              value: [
+                {
+                  type: 'PLAIN_TEXT',
+                  value: 'Write formatted text easily  '
+                }
+              ]
+            },
+            {
+              type: 'LIST_ITEM',
+              value: [
+                { type: 'PLAIN_TEXT', value: 'Use ' },
+                {
+                  type: 'BOLD',
+                  value: [ { type: 'PLAIN_TEXT', value: 'bold' } ]
+                },
+                { type: 'PLAIN_TEXT', value: ' and ' },
+                {
+                  type: 'BOLD',
+                  value: [ { type: 'PLAIN_TEXT', value: 'italic' } ]
+                },
+                { type: 'PLAIN_TEXT', value: ' styling  ' }
+              ]
+            },
+            {
+              type: 'LIST_ITEM',
+              value: [
+                {
+                  type: 'PLAIN_TEXT',
+                  value: 'Create tables, lists, and headings  '
+                }
+              ]
+            }
+          ]
+        },
+        { type: 'LINE_BREAK' },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            {
+              type: 'PLAIN_TEXT',
+              value: '| Icon |   Description   |  '
+            }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '|------|--------------|  ' }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '| ' },
+            {
+              type: 'EMOJI',
+              value: { type: 'PLAIN_TEXT', value: 'wink' },
+              shortCode: 'wink'
+            },
+            { type: 'PLAIN_TEXT', value: ' | A playful wink |  ' }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '| ' },
+            {
+              type: 'EMOJI',
+              value: { type: 'PLAIN_TEXT', value: 'pencil' },
+              shortCode: 'pencil'
+            },
+            { type: 'PLAIN_TEXT', value: ' | Editing or writing |  ' }
+          ]
+        },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            { type: 'PLAIN_TEXT', value: '| ' },
+            {
+              type: 'EMOJI',
+              value: { type: 'PLAIN_TEXT', value: 'bulb' },
+              shortCode: 'bulb'
+            },
+            {
+              type: 'PLAIN_TEXT',
+              value: ' | A bright idea        |  '
+            }
+          ]
+        },
+        { type: 'LINE_BREAK' },
+        {
+          type: 'HEADING',
+          level: 3,
+          value: [ { type: 'PLAIN_TEXT', value: 'Conclusion  ' } ]
+        },
+        { type: 'LINE_BREAK' },
+        {
+          type: 'PARAGRAPH',
+          value: [
+            {
+              type: 'PLAIN_TEXT',
+              value: 'Markdown is simple, versatile, and widely used in documentation, README files, and even online forums. '
+            },
+            { type: 'EMOJI', unicode: '🚀' }
+          ]
+        }
+      ],
+      editedAt: ISODate('2025-03-11T20:37:48.802Z'),
+      editedBy: { _id: '2mvmcvapWmG7oWhZc', username: 'ishan.mitra' }
+    },
+    lm: ISODate('2025-03-11T20:37:53.274Z')
+  }
+]
+meteor [direct: primary] meteor> db.rocketchat_message.find().limit(5).pretty()
+[
+  {
+    _id: '67ce8dae77e83bffe2060966',
+    t: 'uj',
+    rid: 'GENERAL',
+    ts: ISODate('2025-03-10T06:58:54.342Z'),
+    msg: 'ishan.mitra',
+    u: {
+      _id: '2mvmcvapWmG7oWhZc',
+      username: 'ishan.mitra',
+      name: 'Ishan Mitra'
+    },
+    groupable: false,
+    _updatedAt: ISODate('2025-03-10T06:58:54.342Z')
+  },
+  {
+    _id: 'qy68vt6LYqEwHyErc',
+    rid: 'GENERAL',
+    msg: '# This is markdown',
+    ts: ISODate('2025-03-11T10:06:03.124Z'),
+    u: {
+      _id: '2mvmcvapWmG7oWhZc',
+      username: 'ishan.mitra',
+      name: 'Ishan Mitra'
+    },
+    _updatedAt: ISODate('2025-03-11T10:06:03.202Z'),
+    urls: [],
+    mentions: [],
+    channels: [],
+    md: [
+      {
+        type: 'HEADING',
+        level: 1,
+        value: [ { type: 'PLAIN_TEXT', value: 'This is markdown' } ]
+      }
+    ]
+  },
+  {
+    _id: 'yitNosAKEtz2WjsLa',
+    rid: 'GENERAL',
+    msg: '## Here is another markdown message',
+    ts: ISODate('2025-03-11T17:20:02.952Z'),
+    u: {
+      _id: '2mvmcvapWmG7oWhZc',
+      username: 'ishan.mitra',
+      name: 'Ishan Mitra'
+    },
+    _updatedAt: ISODate('2025-03-11T17:20:03.776Z'),
+    urls: [],
+    mentions: [],
+    channels: [],
+    md: [
+      {
+        type: 'HEADING',
+        level: 2,
+        value: [
+          {
+            type: 'PLAIN_TEXT',
+            value: 'Here is another markdown message'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    _id: 'eFpFR9uAcvNwYAbdE',
+    rid: '67d09c4469865d4f6ff04926',
+    msg: ':wink: this is a testroom :wink:',
+    ts: ISODate('2025-03-11T20:26:22.199Z'),
+    u: {
+      _id: '2mvmcvapWmG7oWhZc',
+      username: 'ishan.mitra',
+      name: 'Ishan Mitra'
+    },
+    _updatedAt: ISODate('2025-03-11T20:26:22.239Z'),
+    urls: [],
+    mentions: [],
+    channels: [],
+    md: [
+      {
+        type: 'PARAGRAPH',
+        value: [
+          {
+            type: 'EMOJI',
+            value: { type: 'PLAIN_TEXT', value: 'wink' },
+            shortCode: 'wink'
+          },
+          { type: 'PLAIN_TEXT', value: ' this is a testroom ' },
+          {
+            type: 'EMOJI',
+            value: { type: 'PLAIN_TEXT', value: 'wink' },
+            shortCode: 'wink'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    _id: 'HZpWmm6AYhn6FawF8',
+    rid: '67d09c4469865d4f6ff04926',
+    msg: '### Introduction  \n' +
+      'This is a test document to demonstrate markdown formatting. Markdown is a lightweight markup language used for creating formatted text using a plain-text editor.  \n' +
+      '\n' +
+      '| Emoji |     Meaning  |  \n' +
+      '|-------|-------------|  \n' +
+      '|   😃   | Happy          |  \n' +
+      '|   🎉   | Celebration |  \n' +
+      '|   🚀   | Rocket         |  \n' +
+      '\n' +
+      '### Features of Markdown  \n' +
+      'Markdown allows you to:  \n' +
+      '- Write formatted text easily  \n' +
+      '- Use **bold** and *italic* styling  \n' +
+      '- Create tables, lists, and headings  \n' +
+      '\n' +
+      '| Icon |   Description   |  \n' +
+      '|------|--------------|  \n' +
+      '| :wink: | A playful wink |  \n' +
+      '| :pencil: | Editing or writing |  \n' +
+      '| :bulb: | A bright idea        |  \n' +
+      '\n' +
+      '### Conclusion  \n' +
+      'Markdown is simple, versatile, and widely used in documentation, README files, and even online forums. 🚀',
+    ts: ISODate('2025-03-11T20:35:30.635Z'),
+    u: {
+      _id: '2mvmcvapWmG7oWhZc',
+      username: 'ishan.mitra',
+      name: 'Ishan Mitra'
+    },
+    _updatedAt: ISODate('2025-03-11T20:37:48.837Z'),
+    urls: [],
+    mentions: [],
+    channels: [],
+    md: [
+      {
+        type: 'HEADING',
+        level: 3,
+        value: [ { type: 'PLAIN_TEXT', value: 'Introduction  ' } ]
+      },
+      { type: 'LINE_BREAK' },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          {
+            type: 'PLAIN_TEXT',
+            value: 'This is a test document to demonstrate markdown formatting. Markdown is a lightweight markup language used for creating formatted text using a plain-text editor.  '
+          }
+        ]
+      },
+      { type: 'LINE_BREAK' },
+      {
+        type: 'PARAGRAPH',
+        value: [ { type: 'PLAIN_TEXT', value: '| Emoji |     Meaning  |  ' } ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [ { type: 'PLAIN_TEXT', value: '|-------|-------------|  ' } ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          { type: 'PLAIN_TEXT', value: '|   ' },
+          { type: 'EMOJI', unicode: '😃' },
+          { type: 'PLAIN_TEXT', value: '   | Happy          |  ' }
+        ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          { type: 'PLAIN_TEXT', value: '|   ' },
+          { type: 'EMOJI', unicode: '🎉' },
+          { type: 'PLAIN_TEXT', value: '   | Celebration |  ' }
+        ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          { type: 'PLAIN_TEXT', value: '|   ' },
+          { type: 'EMOJI', unicode: '🚀' },
+          { type: 'PLAIN_TEXT', value: '   | Rocket         |  ' }
+        ]
+      },
+      { type: 'LINE_BREAK' },
+      {
+        type: 'HEADING',
+        level: 3,
+        value: [ { type: 'PLAIN_TEXT', value: 'Features of Markdown  ' } ]
+      },
+      { type: 'LINE_BREAK' },
+      {
+        type: 'PARAGRAPH',
+        value: [ { type: 'PLAIN_TEXT', value: 'Markdown allows you to:  ' } ]
+      },
+      {
+        type: 'UNORDERED_LIST',
+        value: [
+          {
+            type: 'LIST_ITEM',
+            value: [
+              {
+                type: 'PLAIN_TEXT',
+                value: 'Write formatted text easily  '
+              }
+            ]
+          },
+          {
+            type: 'LIST_ITEM',
+            value: [
+              { type: 'PLAIN_TEXT', value: 'Use ' },
+              {
+                type: 'BOLD',
+                value: [ { type: 'PLAIN_TEXT', value: 'bold' } ]
+              },
+              { type: 'PLAIN_TEXT', value: ' and ' },
+              {
+                type: 'BOLD',
+                value: [ { type: 'PLAIN_TEXT', value: 'italic' } ]
+              },
+              { type: 'PLAIN_TEXT', value: ' styling  ' }
+            ]
+          },
+          {
+            type: 'LIST_ITEM',
+            value: [
+              {
+                type: 'PLAIN_TEXT',
+                value: 'Create tables, lists, and headings  '
+              }
+            ]
+          }
+        ]
+      },
+      { type: 'LINE_BREAK' },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          { type: 'PLAIN_TEXT', value: '| Icon |   Description   |  ' }
+        ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [ { type: 'PLAIN_TEXT', value: '|------|--------------|  ' } ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          { type: 'PLAIN_TEXT', value: '| ' },
+          {
+            type: 'EMOJI',
+            value: { type: 'PLAIN_TEXT', value: 'wink' },
+            shortCode: 'wink'
+          },
+          { type: 'PLAIN_TEXT', value: ' | A playful wink |  ' }
+        ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          { type: 'PLAIN_TEXT', value: '| ' },
+          {
+            type: 'EMOJI',
+            value: { type: 'PLAIN_TEXT', value: 'pencil' },
+            shortCode: 'pencil'
+          },
+          { type: 'PLAIN_TEXT', value: ' | Editing or writing |  ' }
+        ]
+      },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          { type: 'PLAIN_TEXT', value: '| ' },
+          {
+            type: 'EMOJI',
+            value: { type: 'PLAIN_TEXT', value: 'bulb' },
+            shortCode: 'bulb'
+          },
+          { type: 'PLAIN_TEXT', value: ' | A bright idea        |  ' }
+        ]
+      },
+      { type: 'LINE_BREAK' },
+      {
+        type: 'HEADING',
+        level: 3,
+        value: [ { type: 'PLAIN_TEXT', value: 'Conclusion  ' } ]
+      },
+      { type: 'LINE_BREAK' },
+      {
+        type: 'PARAGRAPH',
+        value: [
+          {
+            type: 'PLAIN_TEXT',
+            value: 'Markdown is simple, versatile, and widely used in documentation, README files, and even online forums. '
+          },
+          { type: 'EMOJI', unicode: '🚀' }
+        ]
+      }
+    ],
+    editedAt: ISODate('2025-03-11T20:37:48.802Z'),
+    editedBy: { _id: '2mvmcvapWmG7oWhZc', username: 'ishan.mitra' }
+  }
+]
+```
+The JSON query is quite large and complex, but it provides valuable insights into how markdown is processed from the original message into a JSON structure. This understanding will assist in decoding the code that converts markdown language into HTML and vice versa.
