@@ -100,8 +100,73 @@ You should see something such as this
 ishan    1109271  1.1  0.9 3029832 77820 pts/7   Sl+  19:00   0:48 /home/ishan/.meteor/packages/meteor-tool/.3.1.2.h9ndkk7lrql++os.linux.x86_64+web.browser+web.browser.legacy+web.cordova/mt-os.linux.x86_64/dev_bundle/mongodb/bin/mongod --bind_ip 127.0.0.1 --port 3001 --dbpath /home/ishan/Rocket.Chat/apps/meteor/.meteor/local/db --oplogSize 8 --replSet meteor --noauth
 ishan    1121117  0.0  0.0   4032  1972 pts/5    S+   20:09   0:00 grep --color=auto mongod
 ```
-This means the port to connect to is `mongodb://localhost:3001`
+This means the port to connect to is `mongodb://localhost:3001`  
 5. Run to successfully connect to the Rocket.chat mongoDB database
 ```
 $ mongosh "mongodb://localhost:3001"
 ```
+
+# Understanding the mongoDB database
+
+MongoDB is NoSQL based, so information is stored in Binary JSON. The following are two screenshots showing the rendered markdown texts on screen. One screenshot is from the `#general` room, and the other is from `#testroom`, which is a room created by me.
+
+![image](https://github.com/user-attachments/assets/8cccbc55-ff34-4eba-9281-e2de138f174d)
+![image](https://github.com/user-attachments/assets/18c1352d-d992-4245-af30-86053d14935b)
+
+To observe how mongoDB stores them in the NoSQL database, these messages were sent into these two rooms.
+
+1. Start with connecting to the mongoDB database:
+```
+$ mongosh "mongodb://localhost:3001"
+```
+You will get something like this
+```
+Connecting to:          mongodb://localhost:3001/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.4.2
+Using MongoDB:          7.0.5
+Using Mongosh:          2.4.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2025-03-11T18:56:45.599+05:30: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2025-03-11T18:56:47.625+05:30: /sys/kernel/mm/transparent_hugepage/enabled is 'always'. We suggest setting it to 'never'
+   2025-03-11T18:56:47.625+05:30: vm.max_map_count is too low
+------
+
+meteor [direct: primary] test>
+```
+It is currently in the `test` database, which is not the correct database to check our messages.  
+2. List all the databases with `show dbs`:
+```
+meteor [direct: primary] test> show dbs
+admin    80.00 KiB
+config  324.00 KiB
+local     2.23 MiB
+meteor    6.79 MiB
+```
+3. Switch to the `meteor` database:
+```
+meteor [direct: primary] test> use meteor
+switched to db meteor
+meteor [direct: primary] meteor>
+```
+The prompt now shows `meteor` instead of `test` so we are in the correct database.
+4. List all the collections:
+```
+meteor [direct: primary] meteor> show collections
+.
+.
+.
+rocketchat_message
+rocketchat_message_reads
+.
+.
+.
+rocketchat_roles
+rocketchat_room
+.
+.
+.
+```
+It will list a bunch of collections which I have omitted, as we would like to focus on `rocketchat_message` and `rocketchat_room`.
