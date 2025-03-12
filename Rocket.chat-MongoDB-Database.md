@@ -1,4 +1,4 @@
-# How to open the Rocket.chat Meteor MongoDB database
+# Connect to the MongoDB database
 
 1. Download using `wget`
 ```
@@ -50,7 +50,7 @@ This means the port to connect to is `mongodb://localhost:3001`
 $ mongosh "mongodb://localhost:3001"
 ```
 
-# Understanding the mongoDB database
+# Exploring the database
 
 MongoDB is NoSQL based, so information is stored in Binary JSON. The following are two screenshots showing the rendered markdown texts on screen. One screenshot is from the `#general` room, and the other is from `#testroom`, which is a room created by me.
 
@@ -531,17 +531,10 @@ meteor [direct: primary] meteor> db.rocketchat_message.find().limit(5).pretty()
 ```
 The JSON query is quite large and complex, but it provides valuable insights into how markdown is processed from the original message into a JSON structure. This understanding will assist in decoding the code that converts markdown language into HTML and vice versa.
 
-# Observations
-
-The `_id` of `#general` is `GENERAL`, whereas the `_id` of `#testroom` is a randomly generated alphanumeric hash.
-The same goes for `rid`s in every message listed. Messages sent to the `#general` channel have the `rid` set as `GENERAL`, and for the `#testroom`, it is the same alphanumeric hash.
-
-The original user text input is stored as multi-line strings ending with a newline with a concatenation symbol (`+`) in the messages' `msg` id. The corresponding markdown JSON is located in an array of (`[]`) JSON objects (`{}`) that include instructions for various formats, such as heading types, emoji symbols with their rendering commands, lists, and importantly, bold and italic formatting.
-
-# HTML rendering of the last Markdown message
+# HTML Rendition of Markdown
 
 While the JSON query for the large message is quite broad, the skeletal structure helps to generate the corresponding HTML structure as follows:
-```
+```html
 <h3>Introduction </h3>
 <br>
 <div>This is a test document to demonstrate markdown formatting. Markdown is a lightweight markup language used for creating formatted text using a plain-text editor. </div>
@@ -571,3 +564,10 @@ While the JSON query for the large message is quite broad, the skeletal structur
 <br>
 <div>Markdown is simple, versatile, and widely used in documentation, README files, and even online forums. <span title=":rocket:"><span class="rcx-message__emoji emojione emojione-travel _1f680 :rocket:">🚀</span></span></div>
 ```
+
+# Observations
+
+The `_id` of `#general` is `GENERAL`, whereas the `_id` of `#testroom` is a randomly generated alphanumeric hash.
+The same goes for `rid`s in every message listed. Messages sent to the `#general` channel have the `rid` set as `GENERAL`, and for the `#testroom`, it is the same alphanumeric hash.
+
+The original user text input is stored as multi-line strings ending with a newline with a concatenation symbol (`+`) in the messages' `msg` id. The corresponding markdown JSON is located in an array of (`[]`) JSON objects (`{}`) that include instructions for various formats, such as heading types, emoji symbols with their rendering commands, lists, and importantly, bold and italic formatting.
