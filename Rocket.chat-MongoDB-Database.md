@@ -1,21 +1,21 @@
 # Connect to the MongoDB database
 
 1. Download using `wget`
-```
+```sh
 $ wget https://downloads.mongodb.com/compass/mongodb-mongosh_2.4.2_amd64.deb
 ```
 2. Install using `dpkg`
-```
+```sh
 $ sudo dpkg -i mongodb-mongosh_2.4.2_amd64.deb
 ```
 3. Test to see if mongosh is successfully installed
-```
+```sh
 $ mongosh --version
 ```
 It should give you the version number if it is installed successfully.
 
 Ensure Rocket.chat is running. You may encounter a message log like this:
-```
+```sh
 @rocket.chat/meteor:dsv: I20250311-18:59:32.516(5.5)? +-----------------------------------------------+
 @rocket.chat/meteor:dsv: I20250311-18:59:32.517(5.5)? |                 SERVER RUNNING                |
 @rocket.chat/meteor:dsv: I20250311-18:59:32.518(5.5)? +-----------------------------------------------+
@@ -36,17 +36,17 @@ Ensure Rocket.chat is running. You may encounter a message log like this:
 This means that the mongoDB instance is also running.
 
 4. Check the port where the mongoDB is running
-```
+```sh
 $ ps aux | grep mongod
 ```
 You should see something such as this
-```
+```sh
 ishan    1109271  1.1  0.9 3029832 77820 pts/7   Sl+  19:00   0:48 /home/ishan/.meteor/packages/meteor-tool/.3.1.2.h9ndkk7lrql++os.linux.x86_64+web.browser+web.browser.legacy+web.cordova/mt-os.linux.x86_64/dev_bundle/mongodb/bin/mongod --bind_ip 127.0.0.1 --port 3001 --dbpath /home/ishan/Rocket.Chat/apps/meteor/.meteor/local/db --oplogSize 8 --replSet meteor --noauth
 ishan    1121117  0.0  0.0   4032  1972 pts/5    S+   20:09   0:00 grep --color=auto mongod
 ```
 This means the port to connect to is `mongodb://localhost:3001`  
 5. Run to successfully connect to the Rocket.chat mongoDB database
-```
+```sh
 $ mongosh "mongodb://localhost:3001"
 ```
 
@@ -60,11 +60,11 @@ MongoDB is NoSQL based, so information is stored in Binary JSON. The following a
 To observe how mongoDB stores them in the NoSQL database, these messages were sent into these two rooms.
 
 1. Start with connecting to the mongoDB database:
-```
+```sh
 $ mongosh "mongodb://localhost:3001"
 ```
 You will get something like this
-```
+```sh
 Connecting to:          mongodb://localhost:3001/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.4.2
 Using MongoDB:          7.0.5
 Using Mongosh:          2.4.2
@@ -82,7 +82,7 @@ meteor [direct: primary] test>
 ```
 It is currently in the `test` database, which is not the correct database to check our messages.  
 2. List all the databases with `show dbs`:
-```
+```sh
 meteor [direct: primary] test> show dbs
 admin    80.00 KiB
 config  324.00 KiB
@@ -90,14 +90,14 @@ local     2.23 MiB
 meteor    6.79 MiB
 ```
 3. Switch to the `meteor` database:
-```
+```sh
 meteor [direct: primary] test> use meteor
 switched to db meteor
 meteor [direct: primary] meteor>
 ```
 The prompt now shows `meteor` instead of `test` so we are in the correct database.
 4. List all the collections:
-```
+```sh
 meteor [direct: primary] meteor> show collections
 .
 .
@@ -115,7 +115,7 @@ rocketchat_room
 ```
 It will list a bunch of collections which I have omitted, as we would like to focus on `rocketchat_message` and `rocketchat_room`.  
 5. List all the rooms. Note that since the last message of the `#testroom` has a large message, the JSON output is large, so it will be truncated. We can observe the full message when listing the messages.
-```
+```sh
 meteor [direct: primary] meteor> db.rocketchat_room.find().limit(5).pretty()
 [
   {
@@ -225,7 +225,7 @@ meteor [direct: primary] meteor> db.rocketchat_room.find().limit(5).pretty()
 ]
 ```
 6. List all the messages. Here we will not truncate the markdown JSON like we did for listing all the Rocket.chat rooms.
-```
+```sh
 meteor [direct: primary] meteor> db.rocketchat_message.find().limit(5).pretty()
 [
   {
