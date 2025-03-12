@@ -113,7 +113,7 @@ rocketchat_room
 .
 .
 ```
-It will list a bunch of collections which I have omitted, as we would like to focus on `rocketchat_message` and `rocketchat_room`.
+It will list a bunch of collections which I have omitted, as we would like to focus on `rocketchat_message` and `rocketchat_room`.  
 5. List all the rooms. Note that since the last message of the `#testroom` has a large message, the JSON output is large, so it will be truncated. We can observe the full message when listing the messages.
 ```
 meteor [direct: primary] meteor> db.rocketchat_room.find().limit(5).pretty()
@@ -215,182 +215,7 @@ meteor [direct: primary] meteor> db.rocketchat_room.find().limit(5).pretty()
       mentions: [],
       channels: [],
       md: [
-        {
-          type: 'HEADING',
-          level: 3,
-          value: [ { type: 'PLAIN_TEXT', value: 'Introduction  ' } ]
-        },
-        { type: 'LINE_BREAK' },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            {
-              type: 'PLAIN_TEXT',
-              value: 'This is a test document to demonstrate markdown formatting. Markdown is a lightweight markup language used for creating formatted text using a plain-text editor.  '
-            }
-          ]
-        },
-        { type: 'LINE_BREAK' },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '| Emoji |     Meaning  |  ' }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '|-------|-------------|  ' }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '|   ' },
-            { type: 'EMOJI', unicode: '😃' },
-            { type: 'PLAIN_TEXT', value: '   | Happy          |  ' }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '|   ' },
-            { type: 'EMOJI', unicode: '🎉' },
-            { type: 'PLAIN_TEXT', value: '   | Celebration |  ' }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '|   ' },
-            { type: 'EMOJI', unicode: '🚀' },
-            { type: 'PLAIN_TEXT', value: '   | Rocket         |  ' }
-          ]
-        },
-        { type: 'LINE_BREAK' },
-        {
-          type: 'HEADING',
-          level: 3,
-          value: [ { type: 'PLAIN_TEXT', value: 'Features of Markdown  ' } ]
-        },
-        { type: 'LINE_BREAK' },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: 'Markdown allows you to:  ' }
-          ]
-        },
-        {
-          type: 'UNORDERED_LIST',
-          value: [
-            {
-              type: 'LIST_ITEM',
-              value: [
-                {
-                  type: 'PLAIN_TEXT',
-                  value: 'Write formatted text easily  '
-                }
-              ]
-            },
-            {
-              type: 'LIST_ITEM',
-              value: [
-                { type: 'PLAIN_TEXT', value: 'Use ' },
-                {
-                  type: 'BOLD',
-                  value: [ { type: 'PLAIN_TEXT', value: 'bold' } ]
-                },
-                { type: 'PLAIN_TEXT', value: ' and ' },
-                {
-                  type: 'BOLD',
-                  value: [ { type: 'PLAIN_TEXT', value: 'italic' } ]
-                },
-                { type: 'PLAIN_TEXT', value: ' styling  ' }
-              ]
-            },
-            {
-              type: 'LIST_ITEM',
-              value: [
-                {
-                  type: 'PLAIN_TEXT',
-                  value: 'Create tables, lists, and headings  '
-                }
-              ]
-            }
-          ]
-        },
-        { type: 'LINE_BREAK' },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            {
-              type: 'PLAIN_TEXT',
-              value: '| Icon |   Description   |  '
-            }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '|------|--------------|  ' }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '| ' },
-            {
-              type: 'EMOJI',
-              value: { type: 'PLAIN_TEXT', value: 'wink' },
-              shortCode: 'wink'
-            },
-            { type: 'PLAIN_TEXT', value: ' | A playful wink |  ' }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '| ' },
-            {
-              type: 'EMOJI',
-              value: { type: 'PLAIN_TEXT', value: 'pencil' },
-              shortCode: 'pencil'
-            },
-            { type: 'PLAIN_TEXT', value: ' | Editing or writing |  ' }
-          ]
-        },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            { type: 'PLAIN_TEXT', value: '| ' },
-            {
-              type: 'EMOJI',
-              value: { type: 'PLAIN_TEXT', value: 'bulb' },
-              shortCode: 'bulb'
-            },
-            {
-              type: 'PLAIN_TEXT',
-              value: ' | A bright idea        |  '
-            }
-          ]
-        },
-        { type: 'LINE_BREAK' },
-        {
-          type: 'HEADING',
-          level: 3,
-          value: [ { type: 'PLAIN_TEXT', value: 'Conclusion  ' } ]
-        },
-        { type: 'LINE_BREAK' },
-        {
-          type: 'PARAGRAPH',
-          value: [
-            {
-              type: 'PLAIN_TEXT',
-              value: 'Markdown is simple, versatile, and widely used in documentation, README files, and even online forums. '
-            },
-            { type: 'EMOJI', unicode: '🚀' }
-          ]
-        }
+        // TRUNCATED
       ],
       editedAt: ISODate('2025-03-11T20:37:48.802Z'),
       editedBy: { _id: '2mvmcvapWmG7oWhZc', username: 'ishan.mitra' }
@@ -398,6 +223,9 @@ meteor [direct: primary] meteor> db.rocketchat_room.find().limit(5).pretty()
     lm: ISODate('2025-03-11T20:37:53.274Z')
   }
 ]
+```
+6. List all the messages. Here we will not truncate the markdown JSON like we did for listing all the Rocket.chat rooms.
+```
 meteor [direct: primary] meteor> db.rocketchat_message.find().limit(5).pretty()
 [
   {
@@ -702,6 +530,13 @@ meteor [direct: primary] meteor> db.rocketchat_message.find().limit(5).pretty()
 ]
 ```
 The JSON query is quite large and complex, but it provides valuable insights into how markdown is processed from the original message into a JSON structure. This understanding will assist in decoding the code that converts markdown language into HTML and vice versa.
+
+# Observations
+
+The `_id` of `#general` is `GENERAL`, whereas the `_id` of `#testroom` is a randomly generated alphanumeric hash.
+The same goes for `rid`s in every message listed. Messages sent to the `#general` channel have the `rid` set as `GENERAL`, and for the `#testroom`, it is the same alphanumeric hash.
+
+The original user text input is stored as multi-line strings ending with a newline with a concatenation symbol (`+`) in the messages' `msg` id. The corresponding markdown JSON is located in an array of (`[]`) JSON objects (`{}`) that include instructions for various formats, such as heading types, emoji symbols with their rendering commands, lists, and importantly, bold and italic formatting.
 
 # HTML rendering of the last Markdown message
 
