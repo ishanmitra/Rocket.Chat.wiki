@@ -1,6 +1,6 @@
 # Connect to the MongoDB database
 
-1. Download using `wget`
+1. Download using `wget`: I obtained the link from the mongoDB website for Ubuntu 22.04.5 LTS (WSL2)
 ```sh
 $ wget https://downloads.mongodb.com/compass/mongodb-mongosh_2.4.2_amd64.deb
 ```
