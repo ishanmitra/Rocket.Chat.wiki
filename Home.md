@@ -18,7 +18,7 @@ Just wrap `<span title="example"></span>` around a particular DOM/TSX element an
 6. `apps/meteor/client/views/room/composer/RoomComposer/RoomComposer.tsx` is the root component of the Composer. It loads all the `{children}` components within this component.
 7. [`apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx`](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx):
 - In [L403](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L403): This code is responsible for the emoji picker
-```
+```tsx
 <MessageComposerAction
 	icon='emoji'
 	disabled={!useEmojis || isRecording || !canSend}
@@ -27,11 +27,11 @@ Just wrap `<span title="example"></span>` around a particular DOM/TSX element an
 />
 ```
 - In [L409](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L409): This code renders the divider between the Emoji picker button and the Bold formatter button
-```
+```tsx
 <MessageComposerActionsDivider />
 ```
 - In [L410](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L410): This code renders the formatter buttons Bold, Italics, Strikethrough, Inline code, Multi-Line code, Link and KaTeX
-```
+```tsx
 {chat.composer && formatters.length > 0 && (
 	MessageBoxFormattingToolbar
 		composer={chat.composer}
@@ -41,15 +41,26 @@ Just wrap `<span title="example"></span>` around a particular DOM/TSX element an
 	/>
 )}
 ```
-- In [L418](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L418): This code renders the attach media buttons which contains a `MessageComposerActionsDivider` component, Audio Message, Video Message, Upload file and More actions buttons
-```
-<MessageBoxActionsToolbar
-	canSend={canSend}
-	typing={typing}
-	isMicrophoneDenied={isMicrophoneDenied}
-	rid={room._id}
-	tmid={tmid}
-	isRecording={isRecording}
-	variant={sizes.inlineSize < 480 ? 'small' : 'large'}
-/>
+- In [L428](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L428): This code renders the Submit button. How the button functions needs to be studied. Also disabling this code does not disable the Enter to send hotkey.
+```tsx
+<MessageComposerToolbarSubmit>
+	{!canSend && (
+		<MessageComposerButton primary onClick={onJoin} loading={joinMutation.isPending}>
+			{t('Join')}
+		</MessageComposerButton>
+	)}
+	{canSend && (
+		<>
+			{isEditing && <MessageComposerButton onClick={closeEditing}>{t('Cancel')}</MessageComposerButton>}
+			<MessageComposerAction
+				aria-label={t('Send')}
+				icon='send'
+				disabled={!canSend || (!typing && !isEditing)}
+				onClick={handleSendMessage}
+				secondary={typing || isEditing}
+				info={typing || isEditing}
+			/>
+		</>
+	)}
+</MessageComposerToolbarSubmit>
 ```
