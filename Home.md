@@ -64,3 +64,25 @@ Just wrap `<span title="example"></span>` around a particular DOM/TSX element an
 	)}
 </MessageComposerToolbarSubmit>
 ```
+
+- In [L161](https://github.com/ishanmitra/Rocket.Chat/blob/f92505204bc2061b80452389f4fe052792b8202c/apps/meteor/client/views/room/composer/messageBox/MessageBox.tsx#L161): When logging the parameters sent to `onSend()`, `text` holds the value of the user input in the Composer textbox, `tshow` is `undefined`, `previewUrls` is `undefined` and `isSlashCommandAllowed` is `true`
+```tsx
+const handleSendMessage = useEffectEvent(() => {
+	const text = chat.composer?.text ?? '';
+	chat.composer?.clear();
+	popup.clear();
+
+	// console.log("Executing handleSendMessage");
+	// console.log("Text:", text);
+	// console.log("tshow:", tshow);
+	// console.log("previewUrls:", previewUrls);
+	// console.log("isSlashCommandAllowed:", isSlashCommandAllowed);
+
+	onSend?.({
+		value: text,
+		tshow,
+		previewUrls,
+		isSlashCommandAllowed,
+	});
+});
+```
