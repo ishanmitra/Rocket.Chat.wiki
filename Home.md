@@ -86,3 +86,33 @@ const handleSendMessage = useEffectEvent(() => {
 	});
 });
 ```
+8. [`apps/meteor/client/views/room/composer/ComposerMessage.tsx`](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/client/views/room/composer/ComposerMessage.tsx):
+- In [L44](https://github.com/ishanmitra/Rocket.Chat/blob/0000781a7810e5e531d18480f9aa06c9f08d081f/apps/meteor/client/views/room/composer/ComposerMessage.tsx#L44): Modifying the code as shown below to accept a hardcoded message proves that the onSend function is defined here and MessageBox.tsx is imported in [L11](https://github.com/ishanmitra/Rocket.Chat/blob/0000781a7810e5e531d18480f9aa06c9f08d081f/apps/meteor/client/views/room/composer/ComposerMessage.tsx#L11) 
+```tsx
+onSend: async ({
+	value: _text,
+	tshow,
+	previewUrls,
+	isSlashCommandAllowed,
+}: {
+	value: string;
+	tshow?: boolean;
+	previewUrls?: string[];
+	isSlashCommandAllowed?: boolean;
+}): Promise<void> => {
+	try {
+		await chat?.action.stop('typing');
+		const hardcodedMessage = "This is a hardcoded message!";
+
+		const newMessageSent = await chat?.flows.sendMessage({
+			text: hardcodedMessage,
+			tshow,
+			previewUrls,
+			isSlashCommandAllowed,
+		});
+		if (newMessageSent) onSend?.();
+	} catch (error) {
+		dispatchToastMessage({ type: 'error', message: error });
+	}
+},
+```
