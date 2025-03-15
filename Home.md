@@ -117,7 +117,7 @@ onSend: async ({
 },
 ```
 9. [`apps/meteor/client/lib/chats/ChatAPI.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/client/lib/chats/ChatAPI.ts)
-- From [L146](https://github.com/ishanmitra/Rocket.Chat/blob/0000781a7810e5e531d18480f9aa06c9f08d081f/apps/meteor/client/lib/chats/ChatAPI.ts#L146) there is a definition for sendMessage, but I do not think it is part of the stack call.
+- From [L146](https://github.com/ishanmitra/Rocket.Chat/blob/0000781a7810e5e531d18480f9aa06c9f08d081f/apps/meteor/client/lib/chats/ChatAPI.ts#L146): There is a definition for sendMessage, but I do not think it is part of the stack call.
 
 ```tsx
 readonly flows: {
@@ -142,3 +142,38 @@ readonly flows: {
 		readonly replyBroadcast: (message: IMessage) => Promise<void>;
 	};
 ```
+10. [`apps/meteor/app/ui/client/lib/ChatMessages.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/app/ui/client/lib/ChatMessages.ts)
+- In [L14](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/app/ui/client/lib/ChatMessages.ts#14): `sendMessage` is imported
+```tsx
+import { sendMessage } from '../../../../client/lib/chats/flows/sendMessage';
+```
+- In [L178](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/app/ui/client/lib/ChatMessages.ts#178): `sendMessage` binding function is present
+```tsx
+this.flows = {
+	uploadFiles: uploadFiles.bind(null, this),
+	sendMessage: sendMessage.bind(this, this),
+	processSlashCommand: processSlashCommand.bind(null, this),
+	processTooLongMessage: processTooLongMessage.bind(null, this),
+	processMessageEditing: processMessageEditing.bind(null, this),
+	processSetReaction: processSetReaction.bind(null, this),
+	requestMessageDeletion: requestMessageDeletion.bind(this, this),
+	replyBroadcast: replyBroadcast.bind(null, this),
+};
+```
+11. [`apps/meteor/client/lib/chats/flows/sendMessage.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/client/lib/chats/flows/sendMessage.ts)
+- [L38](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/client/lib/chats/flows/sendMessage.ts#38): The `sendMessage` function is declared here. Executing a `console.trace()` confirms the stack call.
+```tsx
+export const sendMessage = async (
+	chat: ChatAPI,
+	{
+		text,
+		tshow,
+		previewUrls,
+		isSlashCommandAllowed,
+	}: { text: string; tshow?: boolean; previewUrls?: string[]; isSlashCommandAllowed?: boolean },
+): Promise<boolean> => {
+	console.trace("sendMessage function called with: text: ", text, ", tshow: ", tshow, ", previewUrls: ", previewUrls, ", isSlashCommandAllowed: ", isSlashCommandAllowed);
+.
+.
+.
+}
