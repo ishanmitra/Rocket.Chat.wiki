@@ -116,3 +116,29 @@ onSend: async ({
 	}
 },
 ```
+9. [`apps/meteor/client/lib/chats/ChatAPI.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/client/lib/chats/ChatAPI.ts)
+- From [L146](https://github.com/ishanmitra/Rocket.Chat/blob/0000781a7810e5e531d18480f9aa06c9f08d081f/apps/meteor/client/lib/chats/ChatAPI.ts#L146) there is a definition for sendMessage, but I do not think it is part of the stack call.
+
+```tsx
+readonly flows: {
+	readonly uploadFiles: (files: readonly File[], resetFileInput?: () => void) => Promise<void>;
+	readonly sendMessage: ({
+		text,
+		tshow,
+	}: {
+		text: string;
+		tshow?: boolean;
+		previewUrls?: string[];
+		isSlashCommandAllowed?: boolean;
+	}) => Promise<boolean>;
+	readonly processSlashCommand: (message: IMessage, userId: string | null) => Promise<boolean>;
+	readonly processTooLongMessage: (message: IMessage) => Promise<boolean>;
+	readonly processMessageEditing: (
+			message: Pick<IMessage, '_id' | 't'> & Partial<Omit<IMessage, '_id' | 't'>>,
+			previewUrls?: string[],
+		) => Promise<boolean>;
+		readonly processSetReaction: (message: Pick<IMessage, 'msg'>) => Promise<boolean>;
+		readonly requestMessageDeletion: (message: IMessage) => Promise<void>;
+		readonly replyBroadcast: (message: IMessage) => Promise<void>;
+	};
+```
