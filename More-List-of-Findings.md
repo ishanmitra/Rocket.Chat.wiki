@@ -1,0 +1,51 @@
+In [`apps/meteor/app/ui/client/lib/ChatMessages.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/3382ed899c1eb0c9eac1559bc99f1fcaffa94992/apps/meteor/app/ui/client/lib/ChatMessages.ts#L188): The definition of the editor functions are defined here.
+```tsx
+public get currentEditing() {
+	if (!this.composer || !this.currentEditingMID) {
+		return undefined;
+	}
+
+	return {
+		mid: this.currentEditingMID,
+		reset: async (): Promise<boolean> => {
+			if (!this.composer || !this.currentEditingMID) {
+				return false;
+			}
+
+			const message = await this.data.findMessageByID(this.currentEditingMID);
+			if (this.composer.text !== message?.msg) {
+				this.composer.setText(message?.msg ?? '');
+				return true;
+			}
+
+			return false;
+		},
+		stop: async (): Promise<void> => {
+			if (!this.composer || !this.currentEditingMID) {
+				return;
+			}
+
+			const message = await this.data.findMessageByID(this.currentEditingMID);
+			const draft = this.composer.text;
+
+			if (draft === message?.msg) {
+				await this.data.discardDraft(this.currentEditingMID);
+			} else {
+				await this.data.saveDraft(this.currentEditingMID, (await this.data.getDraft(this.currentEditingMID)) || draft);
+			}
+				this.composer.setEditingMode(false);
+			this.currentEditingMID = undefined;
+			clearHighlightMessage();
+		},
+		cancel: async (): Promise<void> => {
+			if (!this.currentEditingMID) {
+				return;
+			}
+
+			await this.data.discardDraft(this.currentEditingMID);
+			await this.currentEditing?.stop();
+			this.composer?.setText((await this.data.getDraft(undefined)) ?? '');
+		},
+	};
+}
+```
