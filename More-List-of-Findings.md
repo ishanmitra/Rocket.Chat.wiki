@@ -49,3 +49,19 @@ public get currentEditing() {
 	};
 }
 ```
+
+In [`apps/meteor/client/components/message/toolbar/useEditMessageAction.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/3382ed899c1eb0c9eac1559bc99f1fcaffa94992/apps/meteor/client/components/message/toolbar/useEditMessageAction.ts#L47): The definition of the function when Edit Message is selected, are defined here.
+```ts
+return {
+		id: 'edit-message',
+		icon: 'edit',
+		label: 'Edit',
+		context: ['message', 'message-mobile', 'threads', 'federated'],
+		type: 'management',
+		async action() {
+			await chat?.messageEditing.editMessage(message);
+		},
+		order: 8,
+		group: 'menu',
+	};
+```
