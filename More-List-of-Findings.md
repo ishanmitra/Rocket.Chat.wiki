@@ -65,3 +65,11 @@ return {
 		group: 'menu',
 	};
 ```
+
+In [`apps/meteor/app/ui-message/client/messageBox/createComposerAPI.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/3382ed899c1eb0c9eac1559bc99f1fcaffa94992/apps/meteor/app/ui-message/client/messageBox/createComposerAPI.ts#L251): The `!document.execCommand?.('insertText', false, text)` should not be confused with the insertText command declared inside this TypeScript file. This is a deprecated but still a highly working function that ensures the history of the editor is still being maintained.
+
+```ts
+if (!document.execCommand?.('insertText', false, pattern.replace('{{text}}', selectedText))) {
+	input.value = initText + pattern.replace('{{text}}', selectedText) + finalText;
+}
+```
