@@ -177,3 +177,12 @@ export const sendMessage = async (
 .
 .
 }
+```
+
+12. [`apps/meteor/app/ui-message/client/messageBox/createComposerAPI.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/app/ui-message/client/messageBox/createComposerAPI.ts)
+- [L317](https://github.com/ishanmitra/Rocket.Chat/blob/develop/apps/meteor/app/ui-message/client/messageBox/createComposerAPI.ts#317): `text` is defined as a **getter function** and _NOT_ a variable. The `input.value` returns santized text from the `textarea` component.
+```tsx
+get text(): string {
+	return input.value;
+},
+```
