@@ -66,6 +66,28 @@ return {
 	};
 ```
 
+In [`apps/meteor/app/ui/client/lib/ChatMessages.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/3382ed899c1eb0c9eac1559bc99f1fcaffa94992/apps/meteor/app/ui/client/lib/ChatMessages.ts#L117): The `editMessage` is defined here.
+```tsx
+editMessage: async (message: IMessage, { cursorAtStart = false }: { cursorAtStart?: boolean } = {}) => {
+	const text = (await this.data.getDraft(message._id)) || message.attachments?.[0]?.description || message.msg;
+
+	await this.currentEditing?.stop();
+
+	if (!this.composer || !(await this.data.canUpdateMessage(message))) {
+		return;
+	}
+
+	this.currentEditingMID = message._id;
+	setHighlightMessage(message._id);
+	this.composer.setEditingMode(true);
+
+	this.composer.setText(text);
+	cursorAtStart && this.composer.setCursorToStart();
+	!cursorAtStart && this.composer.setCursorToEnd();
+	this.composer.focus();
+},
+```
+
 In [`apps/meteor/app/ui-message/client/messageBox/createComposerAPI.ts`](https://github.com/ishanmitra/Rocket.Chat/blob/3382ed899c1eb0c9eac1559bc99f1fcaffa94992/apps/meteor/app/ui-message/client/messageBox/createComposerAPI.ts#L251): The `!document.execCommand?.('insertText', false, text)` should not be confused with the insertText command declared inside this TypeScript file. This is a deprecated but still a highly working function that ensures the history of the editor is still being maintained.
 
 ```ts
