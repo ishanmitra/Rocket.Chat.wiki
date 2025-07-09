@@ -105,3 +105,33 @@ substring: (start: number, end?: number) => {
 	return input.value.substring(start, end);
 },
 ```
+
+In [`apps/meteor/client/components/GazzodownText.tsx`](https://github.com/ishanmitra/Rocket.Chat/blob/3382ed899c1eb0c9eac1559bc99f1fcaffa94992/apps/meteor/client/components/GazzodownText.tsx):
+
+- In [`L118`](https://github.com/ishanmitra/Rocket.Chat/blob/3382ed899c1eb0c9eac1559bc99f1fcaffa94992/apps/meteor/client/components/GazzodownText.tsx#L118): The component responsible for displaying each of the messages is provided here.
+```tsx
+return (
+	<MarkupInteractionContext.Provider
+		value={{
+			detectEmoji,
+			highlightRegex,
+			markRegex,
+			resolveUserMention,
+			onUserMentionClick,
+			resolveChannelMention,
+			onChannelMentionClick,
+			convertAsciiToEmoji,
+			useEmoji,
+			useRealName,
+			isMobile,
+			ownUserId,
+			showMentionSymbol,
+			triggerProps,
+			enableTimestamp,
+			language: userLanguage,
+		}}
+	>
+		{children}
+	</MarkupInteractionContext.Provider>
+);
+```
