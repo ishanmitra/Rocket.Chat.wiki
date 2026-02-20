@@ -95,7 +95,7 @@ meteor [direct: primary] test> use meteor
 switched to db meteor
 meteor [direct: primary] meteor>
 ```
-The prompt now shows `meteor` instead of `test` so we are in the correct database.
+The prompt now shows `meteor` instead of `test` so we are in the correct database.  
 4. List all the collections:
 ```sh
 meteor [direct: primary] meteor> show collections
